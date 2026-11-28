@@ -1,0 +1,23 @@
+game:
+  min-players: 2
+  max-players: 16
+  start-countdown-seconds: 15
+  duration-seconds: 600
+  capture-seconds: 3
+  restore-player-state: true
+  allow-rejoin: false
+
+messages:
+  prefix: '&8[&6Polícia&cLadrão&8] &r'
+  no-permission: '&cVocê não tem permissão para isso.'
+  joined: '&aVocê entrou na arena &f%arena%&a.'
+  left: '&eVocê saiu da partida.'
+  capture-start: '&eCaptura iniciada. Não se afaste por &f%seconds%s&e.'
+  captured: '&cVocê foi capturado e enviado para a prisão.'
+  capture-cancelled: '&7A captura foi interrompida.'
+  match-start: '&aA partida começou!'
+  match-win-police: '&9Os policiais venceram!'
+  match-win-thief: '&cOs ladrões venceram!'
+  arena-not-found: '&cArena não encontrada.'
+
+arenas: {}

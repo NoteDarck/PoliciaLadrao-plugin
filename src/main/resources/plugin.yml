@@ -1,0 +1,19 @@
+name: PoliciaLadrao
+version: '${project.version}'
+main: br.com.policia.ladrao.PoliciaLadraoPlugin
+api-version: '26.2'
+author: NoteDarck
+description: Minigame modular de Polícia e Ladrão para Paper 26.2.
+softdepend: [Multiverse-Core, Multiverse-Inventories]
+commands:
+  pl:
+    description: Comandos do minigame Polícia e Ladrão.
+    usage: /pl ajuda
+    aliases: [policialadrao]
+permissions:
+  policialadrao.entrar:
+    default: true
+  policialadrao.espectador:
+    default: true
+  policialadrao.admin:
+    default: op

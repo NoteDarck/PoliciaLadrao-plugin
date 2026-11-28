@@ -1,58 +1,71 @@
-# PoliciaLadrao
+# PoliciaLadrao v0.3.0
 
-Minigame de Polícia e Ladrão para **Paper 26.2**, com uma estrutura de arenas e configuração inspirada no projeto Esconde-Esconde do mesmo servidor, mas com implementação própria e mecânicas de captura, prisão e fuga.
+Minigame de Polícia e Ladrão para Paper 26.2, com arenas independentes, captura, prisão, fuga, objetivos e restauração do mundo.
 
-## Release 0.2.0
+## Funcionalidades
 
-A versão alvo é Paper 26.2 (`paper-api:26.2.build.135-stable`) com Java 25. O plugin usa configuração central em `config.yml` e itens separados em `items.yml`.
+- Partidas simultâneas por arena com estados `WAITING`, `STARTING`, `IN_GAME`, `ENDING` e `RESETTING`.
+- Balanceamento automático entre policiais e ladrões.
+- Policiais recebem arco encantado e flechas configuráveis em `items.yml`.
+- Ladrões recebem ferramenta e podem quebrar/colocar blocos quando permitido.
+- Rollback dos blocos quebrados e colocados ao finalizar, parar, esvaziar ou desligar o servidor.
+- Objetivos configuráveis por arena e área de fuga.
+- Fugitivos e vitória por quantidade configurável.
+- Captura temporizada e resgate temporizado de ladrões presos.
+- Espectadores com snapshot e restauração do estado original.
+- Scoreboard individual com tempo, equipes, presos, fugitivos e objetivos.
+- Limites `pos1`/`pos2` para impedir saída da arena.
+- Explosões e pistões bloqueados para evitar alterações não rastreadas.
+- Snapshot de inventário, armadura, posição, vida, fome, experiência e gamemode.
 
-## Diferenças principais do Polícia e Ladrão
+## Compatibilidade e build
 
-- Policiais recebem um arco configurável em `items.yml`, com Power IV, Flame e Infinity por padrão, além de flechas.
-- Ladrões recebem uma ferramenta configurável e podem quebrar e colocar blocos durante a partida, quando habilitado em `settings`.
-- Cada arena mantém um histórico dos estados originais dos blocos alterados. Ao finalizar, parar, desligar o servidor ou esvaziar a partida, o histórico é restaurado e o mundo volta ao estado anterior.
-- O primeiro estado de cada bloco é salvo apenas uma vez; quebrar e recolocar o mesmo bloco não cria uma cadeia de snapshots.
-- Eventos de explosão e pistão são bloqueados durante partidas para impedir alterações não rastreadas.
-
-## Compilar e instalar
+Paper 26.2 (`paper-api:26.2.build.135-stable`) e Java 25.
 
 ```bash
 mvn clean package
 ```
 
-Copie `target/policia-ladrao-0.2.0.jar` para `plugins/` e reinicie o Paper usando Java 25 ou superior. O arquivo `items.yml` será criado automaticamente na primeira inicialização.
+Copie `target/policia-ladrao-0.3.0.jar` para `plugins/` e reinicie o servidor. O `items.yml` será criado automaticamente.
 
-## Arenas e comandos
+## Configuração da arena
+
+```text
+/pl admin criararena cidade
+/pl admin setlobby cidade
+/pl admin setpolicia cidade
+/pl admin setladrao cidade
+/pl admin setprisao cidade
+/pl admin setfuga cidade
+/pl admin setpos1 cidade
+/pl admin setpos2 cidade
+/pl admin setobjetivo1 cidade
+/pl admin info cidade
+```
+
+Uma arena exige lobby, spawns de policiais/ladrões, prisão e fuga. `pos1` e `pos2` ativam o limite. Objetivos são configurados com `setobjetivo1`, `setobjetivo2` etc. Todos os pontos devem estar no mundo da arena.
+
+## Comandos de jogador
 
 - `/pl entrar [arena]`
+- `/pl espectador <arena>`
 - `/pl sair`
 - `/pl status`
 - `/pl arenas`
 - `/pl ajuda`
+
+## Comandos administrativos
+
 - `/pl admin criararena <nome>`
 - `/pl admin removerarena <nome>`
-- `/pl admin setlobby <arena>`
-- `/pl admin setpolicia <arena>`
-- `/pl admin setladrao <arena>`
-- `/pl admin setprisao <arena>`
-- `/pl admin setfuga <arena>`
+- `/pl admin info <arena>`
+- `/pl admin setlobby|setpolicia|setladrao|setprisao|setfuga <arena>`
+- `/pl admin setpos1|setpos2 <arena>`
+- `/pl admin setobjetivo1|setobjetivo2 ... <arena>`
 - `/pl admin iniciar <arena>`
 - `/pl admin parar <arena>`
 - `/pl admin reload`
 
-Para configurar uma arena, use `criararena` e depois os comandos `setlobby`, `setpolicia`, `setladrao`, `setprisao` e `setfuga enquanto estiver nos locais correspondentes. A arena fica pronta quando lobby, spawns das duas equipes e prisão estiverem configurados.
+## Limitações importantes
 
-## Configuração importante
-
-```yaml
-settings:
-  allow-thief-block-break: true
-  allow-thief-block-place: true
-  restore-world-after-game: true
-```
-
-O rollback restaura blocos quebrados e blocos colocados. Alterações feitas por outros plugins no mesmo mundo durante a partida podem ser sobrescritas se ocorrerem no mesmo bloco; por isso, recomenda-se reservar o mundo da arena para o minigame.
-
-## Permissões
-
-`policialadrao.entrar`, `policialadrao.espectador` e `policialadrao.admin`.
+O rollback captura blocos alterados por jogadores nos eventos Bukkit de quebra e colocação. Explosões e pistões são cancelados por padrão. Alterações simultâneas de outros plugins no mesmo bloco podem ser restauradas, portanto o ideal é reservar o mundo da arena para o minigame. A integração com Multiverse permanece opcional e não altera a lógica de inventários do servidor.

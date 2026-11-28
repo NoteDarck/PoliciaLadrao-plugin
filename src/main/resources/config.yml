@@ -1,6 +1,4 @@
-# As arenas ficam neste mesmo arquivo para facilitar backup e edição.
 arenas: {}
-
 settings:
   clear-inventory-on-join: true
   restore-players-after-game: true
@@ -8,31 +6,40 @@ settings:
   allow-thief-block-break: true
   allow-thief-block-place: true
   prevent-untracked-world-events: true
-
+  keep-world-changes-from-other-plugins: false
 spectator-settings:
   enabled: true
   allow-join-during-game: true
   max-spectators-per-arena: 20
-
 game:
   min-players: 2
   max-players: 16
   start-countdown-seconds: 15
   duration-seconds: 600
   capture-seconds: 3
+  rescue-seconds: 5
+  escape-requires-objectives: true
+  objective-seconds: 3
   allow-rejoin: false
-
 messages:
   prefix: '&8[&6Polícia&cLadrão&8] &r'
   no-permission: '&cVocê não tem permissão para isso.'
   joined: '&aVocê entrou na arena &f%arena%&a.'
+  spectator-joined: '&7Você entrou como espectador.'
   left: '&eVocê saiu da partida.'
   capture-start: '&eCaptura iniciada. Não se afaste por &f%seconds%s&e.'
   captured: '&cVocê foi capturado e enviado para a prisão.'
   capture-cancelled: '&7A captura foi interrompida.'
+  rescued: '&aVocê foi resgatado!'
+  rescue-start: '&eResgate iniciado. Aguarde &f%seconds%s&e.'
+  escaped: '&a%player% escapou!'
+  objective-complete: '&eObjetivo concluído: &f%objective%'
   match-start: '&aA partida começou!'
   match-win-police: '&9Os policiais venceram!'
   match-win-thief: '&cOs ladrões venceram!'
   block-denied: '&cSomente ladrões podem alterar blocos durante a partida.'
   block-restored: '&7As alterações da arena foram restauradas.'
+  outside-boundary: '&cVocê não pode sair dos limites da arena.'
+  admin-started: '&aPartida iniciada.'
+  admin-stopped: '&ePartida encerrada.'
   arena-not-found: '&cArena não encontrada.'

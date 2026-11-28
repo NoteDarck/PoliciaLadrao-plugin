@@ -1,22 +1,28 @@
 # PoliciaLadrao
 
-Plugin Paper de minigame Polícia e Ladrão, com arquitetura modular e configuração por arena.
+Minigame de Polícia e Ladrão para **Paper 26.2**, com uma estrutura de arenas e configuração inspirada no projeto Esconde-Esconde do mesmo servidor, mas com implementação própria e mecânicas de captura, prisão e fuga.
 
-## Release 0.1.0 para Paper 26.2
+## Release 0.2.0
 
-Esta entrega implementa arenas configuráveis, filas e partidas isoladas, balanceamento automático, captura temporizada, prisão, entrada/saída e restauração do estado original do jogador. Objetivos de fuga, resgate, scoreboard e integração avançada com inventários ficam preparados para as próximas etapas.
+A versão alvo é Paper 26.2 (`paper-api:26.2.build.135-stable`) com Java 25. O plugin usa configuração central em `config.yml` e itens separados em `items.yml`.
 
-A versão alvo é **Paper 26.2**, usando a API `26.2.build.135-stable` e **Java 25**. Paper 26.2 introduziu uma mudança de versionamento e removeu APIs anteriormente deprecated; o projeto usa apenas a API Bukkit/Paper necessária para esta primeira etapa.
+## Diferenças principais do Polícia e Ladrão
 
-## Compilar
+- Policiais recebem um arco configurável em `items.yml`, com Power IV, Flame e Infinity por padrão, além de flechas.
+- Ladrões recebem uma ferramenta configurável e podem quebrar e colocar blocos durante a partida, quando habilitado em `settings`.
+- Cada arena mantém um histórico dos estados originais dos blocos alterados. Ao finalizar, parar, desligar o servidor ou esvaziar a partida, o histórico é restaurado e o mundo volta ao estado anterior.
+- O primeiro estado de cada bloco é salvo apenas uma vez; quebrar e recolocar o mesmo bloco não cria uma cadeia de snapshots.
+- Eventos de explosão e pistão são bloqueados durante partidas para impedir alterações não rastreadas.
+
+## Compilar e instalar
 
 ```bash
 mvn clean package
 ```
 
-O arquivo gerado é `target/policia-ladrao-0.1.0.jar`.
+Copie `target/policia-ladrao-0.2.0.jar` para `plugins/` e reinicie o Paper usando Java 25 ou superior. O arquivo `items.yml` será criado automaticamente na primeira inicialização.
 
-## Comandos
+## Arenas e comandos
 
 - `/pl entrar [arena]`
 - `/pl sair`
@@ -34,16 +40,19 @@ O arquivo gerado é `target/policia-ladrao-0.1.0.jar`.
 - `/pl admin parar <arena>`
 - `/pl admin reload`
 
-A captura é iniciada pelo policial agachado ao interagir com um ladrão durante a partida.
+Para configurar uma arena, use `criararena` e depois os comandos `setlobby`, `setpolicia`, `setladrao`, `setprisao` e `setfuga enquanto estiver nos locais correspondentes. A arena fica pronta quando lobby, spawns das duas equipes e prisão estiverem configurados.
+
+## Configuração importante
+
+```yaml
+settings:
+  allow-thief-block-break: true
+  allow-thief-block-place: true
+  restore-world-after-game: true
+```
+
+O rollback restaura blocos quebrados e blocos colocados. Alterações feitas por outros plugins no mesmo mundo durante a partida podem ser sobrescritas se ocorrerem no mesmo bloco; por isso, recomenda-se reservar o mundo da arena para o minigame.
 
 ## Permissões
 
 `policialadrao.entrar`, `policialadrao.espectador` e `policialadrao.admin`.
-
-## Configuração de uma arena
-
-1. `/pl admin criararena cidade`
-2. Posicione-se nos locais desejados e execute os comandos `setlobby`, `setpolicia`, `setladrao`, `setprisao` e `setfuga`.
-3. Verifique com `/pl arenas` e permita a entrada com `/pl entrar cidade`.
-
-O servidor precisa estar rodando Java 25 ou superior. Multiverse-Core e Multiverse-Inventories são reconhecidos como dependências opcionais; esta etapa não altera inventários de outros mundos.

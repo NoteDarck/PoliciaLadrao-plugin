@@ -1,0 +1,31 @@
+# Itens entregues durante a partida.
+# Encantamentos usam os nomes Bukkit/Paper, por exemplo POWER, FLAME e INFINITY.
+items:
+  police-bow:
+    enabled: true
+    material: BOW
+    amount: 1
+    slot: 0
+    name: '&9Arco da Polícia'
+    lore:
+      - '&7Arco encantado para capturar fugitivos.'
+    enchantments:
+      POWER: 4
+      FLAME: 1
+      INFINITY: 1
+  police-arrow:
+    enabled: true
+    material: ARROW
+    amount: 1
+    slot: 9
+    name: '&fFlecha da Polícia'
+    lore:
+      - '&7Munição da equipe policial.'
+  thief-tool:
+    enabled: true
+    material: IRON_PICKAXE
+    amount: 1
+    slot: 0
+    name: '&cFerramenta do Ladrão'
+    lore:
+      - '&7Pode quebrar blocos durante a partida.'

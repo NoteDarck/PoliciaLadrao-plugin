@@ -1,10 +1,25 @@
+# As arenas ficam neste mesmo arquivo para facilitar backup e edição.
+arenas: {}
+
+settings:
+  clear-inventory-on-join: true
+  restore-players-after-game: true
+  restore-world-after-game: true
+  allow-thief-block-break: true
+  allow-thief-block-place: true
+  prevent-untracked-world-events: true
+
+spectator-settings:
+  enabled: true
+  allow-join-during-game: true
+  max-spectators-per-arena: 20
+
 game:
   min-players: 2
   max-players: 16
   start-countdown-seconds: 15
   duration-seconds: 600
   capture-seconds: 3
-  restore-player-state: true
   allow-rejoin: false
 
 messages:
@@ -18,6 +33,6 @@ messages:
   match-start: '&aA partida começou!'
   match-win-police: '&9Os policiais venceram!'
   match-win-thief: '&cOs ladrões venceram!'
+  block-denied: '&cSomente ladrões podem alterar blocos durante a partida.'
+  block-restored: '&7As alterações da arena foram restauradas.'
   arena-not-found: '&cArena não encontrada.'
-
-arenas: {}

@@ -9,5 +9,6 @@ public final class GameModels {
         Team(String label) { this.label = label; }
         public String label() { return label; }
     }
-    public enum PlayerState { ACTIVE, CAPTURED, FUGITIVE, SPECTATOR }
+    /** Estado momentâneo; a equipe continua sendo POLICE ou THIEF. */
+    public enum PlayerState { ACTIVE, PRISONER, CAPTURED, FUGITIVE, DEAD, SPECTATOR }
 }

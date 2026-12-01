@@ -18,23 +18,27 @@ game:
   duration-seconds: 600
   capture-seconds: 3
   rescue-seconds: 5
-  escape-requires-objectives: true
+  # No estilo AuthenticGames, os objetivos são caminhos alternativos e não uma lista obrigatória.
+  escape-requires-objectives: false
   objective-seconds: 3
   allow-rejoin: false
 messages:
   prefix: '&8[&6Polícia&cLadrão&8] &r'
   no-permission: '&cVocê não tem permissão para isso.'
   joined: '&aVocê entrou na arena &f%arena%&a.'
+  joined-as-prisoner: '&eVocê está preso. Encontre sua própria rota de fuga!'
   spectator-joined: '&7Você entrou como espectador.'
   left: '&eVocê saiu da partida.'
   capture-start: '&eCaptura iniciada. Não se afaste por &f%seconds%s&e.'
   captured: '&cVocê foi capturado e enviado para a prisão.'
   capture-cancelled: '&7A captura foi interrompida.'
   rescued: '&aVocê foi resgatado!'
+  death-prison: '&cVocê foi capturado e retornará para a prisão.'
   rescue-start: '&eResgate iniciado. Aguarde &f%seconds%s&e.'
   escaped: '&a%player% escapou!'
   objective-complete: '&eObjetivo concluído: &f%objective%'
   match-start: '&aA partida começou!'
+  free-escape: '&eA fuga está livre: use blocos, passagens e mecanismos do mapa.'
   match-win-police: '&9Os policiais venceram!'
   match-win-thief: '&cOs ladrões venceram!'
   block-denied: '&cSomente ladrões podem alterar blocos durante a partida.'
